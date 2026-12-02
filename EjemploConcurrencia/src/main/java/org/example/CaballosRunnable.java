@@ -22,7 +22,8 @@ public class CaballosRunnable implements Runnable{
                 int tiempo = 100 + (int)(Math.random() * 413);
                 Thread.sleep(tiempo);
 
-                System.out.println(nombre + " completa el tramo: " + checkpoint + ".");
+                System.out.println(nombre + " completa el tramo: " + checkpoint +
+                        " virtual: " + Thread.currentThread().isVirtual() + ".");
             }
             meta.llegarMeta(nombre);
         } catch (InterruptedException e) {

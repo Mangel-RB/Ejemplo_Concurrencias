@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -9,6 +10,7 @@ import java.util.concurrent.Executors;
 public class TorneoFixed {
 
     public static void comenzarTorneo(int n) throws InterruptedException {
+
         Meta meta = new Meta();
 
         /*
@@ -35,4 +37,34 @@ public class TorneoFixed {
 
         orquestador.shutdown();
     }
+
+    public static void comenzarTorneo(int n, CyclicBarrier barrier) throws InterruptedException {
+
+        Meta meta = new Meta();
+
+        /*
+         * Crea un Pool de hilos que:
+         * 1. Tiene n hilos que pasas por argumentos.
+         * 2. Cuando todos los hilos están ocupados, las tareas están en cola hasta que hay un hilo disponible.
+         * */
+
+        ExecutorService orquestador = Executors.newFixedThreadPool(n);
+
+        orquestador.execute(new CaballosBarrier("Ayudante de Santa Claus", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Xavi", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Mangüel", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Mist", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Rayo", meta, barrier));
+        orquestador.execute(new CaballosBarrier("McQueen", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Peter", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Denis", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Nublina", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Rapapolvo", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Flipao", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Abejonejo", meta, barrier));
+        orquestador.execute(new CaballosBarrier("Main", meta, barrier));
+
+        orquestador.shutdown();
+    }
+
 }
